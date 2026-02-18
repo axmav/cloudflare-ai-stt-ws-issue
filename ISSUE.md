@@ -73,15 +73,13 @@ This proves the audio source and WebRTC publish path are working correctly. The 
 
 ### Input (original source - clean)
 
-https://github.com/user-attachments/assets/input.m4a
+[input.wav](https://github.com/user-attachments/files/25397844/input.wav)
 
-<audio controls src="input.m4a">Your browser does not support the audio element.</audio>
 
 ### Output (from WebSocket adapter - stuttering every ~3-4s)
 
-https://github.com/user-attachments/assets/output.wav
+[output.wav](https://github.com/user-attachments/files/25397342/output.wav)
 
-<audio controls src="output.wav">Your browser does not support the audio element.</audio>
 
 ### Audacity comparison
 
