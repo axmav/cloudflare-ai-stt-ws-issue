@@ -1,0 +1,54 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cf-realtime-audio",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-08-06",
+	"migrations": [
+		{
+			"new_sqlite_classes": [
+				"TTSAdapter"
+			],
+			"tag": "v1"
+		},
+		{
+			"new_sqlite_classes": [
+				"STTAdapter"
+			],
+			"tag": "v2"
+		},
+	],
+	"assets": {
+        "directory": "public"
+    },
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "TTSAdapter",
+				"name": "TTS_ADAPTER"
+			},
+			{
+				"class_name": "STTAdapter",
+				"name": "STT_ADAPTER"
+			}
+		]
+	},
+	"observability": {
+		"enabled": true
+	},
+	"r2_buckets": [
+		{
+			"binding": "AUDIO_BUCKET",
+			"bucket_name": "alex-test-containers"
+		}
+	],
+	"vars": {
+		"SFU_API_BASE": "https://rtc.live.cloudflare.com/v1",
+		"CF_ACCOUNT": "--your cloudflare account id--",
+		"REALTIME_SFU_APP_ID": "-your sfu app id--",
+		"REALTIME_SFU_BEARER_TOKEN": "-your sfu token--"
+	}
+}
